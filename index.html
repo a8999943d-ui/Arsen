@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111322">
+  <title>PLAYZONE — игровая вселенная</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">P</span><span>PLAY<span class="brand-accent">ZONE</span></span></a>
+    <nav><a class="nav-link active" href="#games">Игры</a><a class="nav-link" href="#quests">Задания</a><a class="nav-link" href="#leaderboard">Рейтинг</a></nav>
+    <div class="top-actions">
+      <div class="coin-pill">🪙 <strong id="coinBalance">0</strong> <span>PC</span></div>
+      <button class="user-button" id="authOpen"><span class="user-avatar">👤</span><span id="userLabel">Войти</span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="live-dot"></span> ТВОЯ ИГРОВАЯ ВСЕЛЕННАЯ</div>
+        <h1>Играй. <span>Побеждай.</span><br>Открывай новое.</h1>
+        <p>Короткие игры, ежедневные задания и собственная валюта. Заходи за хорошим настроением и собирай PLAY COINS.</p>
+        <div class="hero-buttons"><a class="button button-primary" href="#games">Выбрать игру <span>↗</span></a><a class="button button-ghost" href="#quests">Посмотреть задания</a></div>
+        <div class="hero-stats"><div><strong>05</strong><span>ИГР НА СТАРТЕ</span></div><i></i><div><strong>∞</strong><span>ВОЗМОЖНОСТЕЙ</span></div><i></i><div><strong>PC</strong><span>СВОЯ ВАЛЮТА</span></div></div>
+      </div>
+      <div class="hero-art" aria-label="Игровая иллюстрация">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="float-card float-card-top">⚡ <span>PLAY<br>MORE</span></div>
+        <div class="console">🎮</div>
+        <div class="float-card float-card-bottom"><span class="mini-coin">P</span><span><b>PLAY COINS</b><small>Твоя награда</small></span></div>
+        <div class="spark spark-a">✦</div><div class="spark spark-b">✧</div>
+      </div>
+    </section>
+
+    <section class="section" id="games">
+      <div class="section-heading"><div><div class="eyebrow">ВЫБИРАЙ СВОЙ ЧЕЛЛЕНДЖ</div><h2>Игровой <span>зал</span></h2></div><span class="section-note">Новые игры будут появляться здесь</span></div>
+      <div class="game-grid">
+        <article class="game-card game-purple"><div class="game-top"><span class="game-tag">ДУЭЛЬ</span><span class="game-icon">✊</span></div><h3>Камень, ножницы, бумага</h3><p>Сможешь обыграть компьютер?</p><button class="play-link" data-game="rps">Играть <span>→</span></button></article>
+        <article class="game-card game-blue"><div class="game-top"><span class="game-tag">ЛОГИКА</span><span class="game-icon">🔢</span></div><h3>Угадай число</h3><p>Найди загаданное число за 7 попыток.</p><button class="play-link" data-game="guess">Играть <span>→</span></button></article>
+        <article class="game-card game-pink"><div class="game-top"><span class="game-tag">АРКАДА</span><span class="game-icon">❌</span></div><h3>Крестики-нолики</h3><p>Сыграй против простого бота.</p><button class="play-link" data-game="ttt">Играть <span>→</span></button></article>
+        <article class="game-card game-orange"><div class="game-top"><span class="game-tag">РЕАКЦИЯ</span><span class="game-icon">⚡</span></div><h3>Тест реакции</h3><p>Проверь, насколько быстро ты реагируешь.</p><button class="play-link" data-game="reaction">Играть <span>→</span></button></article>
+        <article class="game-card game-green"><div class="game-top"><span class="game-tag">ПАМЯТЬ</span><span class="game-icon">🧠</span></div><h3>Найди пары</h3><p>Открой все одинаковые карточки.</p><button class="play-link" data-game="memory">Играть <span>→</span></button></article>
+      </div>
+    </section>
+
+    <section class="lower-grid">
+      <section class="panel quests" id="quests"><div class="panel-heading"><div><div class="eyebrow">НЕБОЛЬШИЕ ЦЕЛИ</div><h2>Задания <span>дня</span></h2></div><span class="quest-icon">🎯</span></div>
+        <div class="quest-row"><div class="quest-symbol">🎮</div><div class="quest-info"><b>Попробуй любую игру</b><small>Заверши одну игровую сессию</small></div><strong>+10 PC</strong></div>
+        <div class="quest-row"><div class="quest-symbol">🏆</div><div class="quest-info"><b>Одержи победу</b><small>Получи награду за победу</small></div><strong>+20 PC</strong></div>
+        <button class="button button-ghost full-width" id="dailyBonus">Забрать ежедневный бонус · +15 PC</button>
+      </section>
+      <section class="panel profile-panel" id="leaderboard"><div class="panel-heading"><div><div class="eyebrow">ТВОЙ ПРОГРЕСС</div><h2>Мой <span>профиль</span></h2></div><span class="profile-icon">👾</span></div>
+        <div class="profile-summary"><div class="big-avatar">👾</div><div><b id="profileName">Гость</b><small id="profileStatus">Войди, чтобы сохранять прогресс</small></div></div>
+        <div class="progress-label"><span>Уровень 1</span><span id="xpText">0 / 100 XP</span></div><div class="progress-track"><div id="xpBar"></div></div>
+        <p class="profile-hint">Монеты и прогресс привязываются к аккаунту после подключения базы данных.</p>
+      </section>
+    </section>
+    <footer><a class="brand" href="#"><span class="brand-mark">P</span><span>PLAY<span class="brand-accent">ZONE</span></span></a><span>Играй честно · Собирай достижения · Получай удовольствие</span><span>© 2026 PLAYZONE</span></footer>
+  </main>
+
+  <div class="modal-backdrop" id="gameModal" aria-hidden="true"><section class="modal game-modal"><button class="close-button" data-close="gameModal" aria-label="Закрыть">×</button><div class="eyebrow">PLAYZONE ARCADE</div><h2 id="gameTitle">Игра</h2><div id="gameContent" class="game-content"></div></section></div>
+  <div class="modal-backdrop" id="authModal" aria-hidden="true"><section class="modal auth-modal"><button class="close-button" data-close="authModal" aria-label="Закрыть">×</button><div class="eyebrow">ТВОЙ ИГРОВОЙ ПРОФИЛЬ</div><h2 id="authTitle">Добро пожаловать!</h2><p class="modal-subtitle">Войди или создай аккаунт, чтобы сохранять монеты и прогресс.</p><form id="authForm"><label>Email<input type="email" id="email" required placeholder="you@example.com"></label><label>Пароль<input type="password" id="password" minlength="6" required placeholder="Минимум 6 символов"></label><button class="button button-primary full-width" id="authSubmit" type="submit">Войти</button></form><button class="switch-auth" id="authSwitch">Нет аккаунта? Зарегистрироваться</button><p class="auth-message" id="authMessage"></p><p class="tiny-note">Для настоящих аккаунтов добавь ключи Supabase в app.js и выполни supabase.sql. Не вставляй секретный service-role ключ в браузер.</p></section></div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
